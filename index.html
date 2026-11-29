@@ -10,7 +10,7 @@ body{margin:0;font-family:Poppins,system-ui,sans-serif;background:#f7f5fc;color:
 .wrap{max-width:760px;margin:0 auto;padding:16px 14px 40px}
 .hero{background:linear-gradient(135deg,#7b3fbf,#a05bd9);color:#fff;border-radius:22px;padding:24px 22px}
 .hero h1{margin:4px 0 6px;font-size:28px}.hero p{margin:0;opacity:.9}
-.mapel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.mapel{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
 .mp{border:3px solid transparent;background:#fff;border-radius:18px;padding:14px 8px;text-align:center;font-family:inherit;font-size:14px;font-weight:700;color:#1e2240;cursor:pointer;box-shadow:0 2px 10px rgba(60,30,120,.06)}
 .mp .ic{font-size:34px;display:block;margin-bottom:4px}
 .mp.on{border-color:var(--c);background:var(--cl)}
@@ -30,7 +30,8 @@ h2{font-size:17px;margin:22px 4px 10px;color:var(--c)}
   <div class="mapel">
     <button class="mp" data-m="matematika" style="--c:#7b3fbf;--cl:#efe6fb"><span class="ic">🧮</span>Matematika</button>
     <button class="mp" data-m="bahasa-indonesia" style="--c:#d9480f;--cl:#fff0e6"><span class="ic">📖</span>Bahasa Indonesia</button>
-    <button class="mp" data-m="lainnya" style="--c:#2b8a3e;--cl:#ebfbee"><span class="ic">🌱</span>Mapel Lain</button>
+    <button class="mp" data-m="bahasa-inggris" style="--c:#0c8599;--cl:#e3fafc"><span class="ic">🇬🇧</span>Bahasa Inggris</button>
+    <button class="mp" data-m="pengayaan" style="--c:#2b8a3e;--cl:#ebfbee"><span class="ic">🏆</span>Pengayaan (IPA & Olimpiade)</button>
   </div>
 
   <section id="matematika" style="--c:#7b3fbf;--cl:#efe6fb">
@@ -50,18 +51,25 @@ h2{font-size:17px;margin:22px 4px 10px;color:var(--c)}
     <a class="item" href="sim/index.html?p=bi-2"><span class="ic">📒</span><span><b>Simulasi Paket 2 · Orisinal</b><small>Berita, poster, biografi, jadwal, drama, pantun, puisi, cerpen</small></span><span class="tg">Sedang</span></a>
     <a class="item" href="sim/index.html?p=bi-3"><span class="ic">📕</span><span><b>Simulasi Paket 3 · Adaptasi TO DKI</b><small>Mengikuti urutan & tipe soal TO TKA DKI 2026 Paket 1 (teks ditulis ulang)</small></span><span class="tg">Dari PDF</span></a>
     <a class="item" href="sim/index.html?p=bi-4"><span class="ic">📘</span><span><b>Simulasi Paket 4 · Adaptasi Prediksi</b><small>Mengikuti tipe soal PDF Prediksi TKA Bahasa Indonesia (teks ditulis ulang)</small></span><span class="tg">Dari PDF</span></a>
+    <a class="item" href="sim/index.html?p=bi-6"><span class="ic">🏫</span><span><b>Simulasi Paket 6 · Adaptasi Al Azhar 20 (Naskah 2)</b><small>Pola soal Prediksi TKA SD Islam Al Azhar 20 Cibubur: Sesuai/Tidak Sesuai, Mendukung/Tidak Mendukung, bagan, pilih dua</small></span><span class="tg">Al Azhar</span></a>
     <a class="item" href="sim/index.html?p=bi-5"><span class="ic">📓</span><span><b>Simulasi Paket 5 · Orisinal</b><small>Dua teks, infografis, brosur, sudut pandang, konflik batin, pantun teka-teki</small></span><span class="tg">Menantang</span></a>
   </section>
 
-  <section id="lainnya" class="hidden" style="--c:#2b8a3e;--cl:#ebfbee">
-    <div class="note">ℹ️ TKA SD hanya menguji <b>Matematika</b> dan <b>Bahasa Indonesia</b>. Mapel di bawah ini adalah latihan tambahan dan akan diisi menyusul.</div>
-    <h2>Segera hadir</h2>
-    <div class="item soon"><span class="ic">🔬</span><span><b>IPAS</b><small>Belum ada latihan</small></span></div>
-    <div class="item soon"><span class="ic">🇬🇧</span><span><b>Bahasa Inggris</b><small>Belum ada latihan</small></span></div>
+  <section id="bahasa-inggris" class="hidden" style="--c:#0c8599;--cl:#e3fafc">
+    <div class="note">📘 Latihan Bahasa Inggris sedang disusun ulang mengikuti buku <b>Super Minds 6 (Cambridge)</b> yang dipakai di Al-Azhar: Back to school + Unit 1–4 (semester 1) dan Unit 5–9 (semester 2).</div>
+    <div class="item soon"><span class="ic">⏳</span><span><b>Latihan per Unit & Simulasi ASAS</b><small>Segera hadir</small></span></div>
+  </section>
+
+  <section id="pengayaan" class="hidden" style="--c:#2b8a3e;--cl:#ebfbee">
+    <div class="note">🏆 Latihan di atas level TKA. Setiap soal diberi label: <b>🟢 Level TKA</b> · <b>🟡 Level SMP Favorit</b> · <b>🔴 Level Olimpiade</b>.</div>
+    <h2>🔬 IPA</h2>
+    <a class="item" href="pengayaan/ipa/index.html"><span class="ic">🔬</span><span><b>IPA Pengayaan</b><small>8 topik · 48 soal · tubuh manusia, tumbuhan, ekosistem, zat, gaya, listrik-magnet, cahaya-bunyi, tata surya</small></span></a>
+    <h2>🧮 Matematika</h2>
+    <div class="item soon"><span class="ic">⏳</span><span><b>Matematika Pengayaan (SMP Favorit & Olimpiade)</b><small>Segera hadir</small></span></div>
   </section>
 </div>
 <script>
-const MAP=['matematika','bahasa-indonesia','lainnya'];
+const MAP=['matematika','bahasa-indonesia','bahasa-inggris','pengayaan'];
 function pick(m){if(!MAP.includes(m))m='matematika';MAP.forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==m));document.querySelectorAll('.mp').forEach(b=>b.classList.toggle('on',b.dataset.m===m))}
 document.querySelectorAll('.mp').forEach(b=>b.onclick=()=>{location.hash=b.dataset.m});
 addEventListener('hashchange',()=>{const m=location.hash.slice(1);pick(m);try{localStorage.setItem('tka-mapel',m)}catch(e){}});

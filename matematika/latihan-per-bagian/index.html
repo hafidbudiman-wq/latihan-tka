@@ -140,7 +140,8 @@ a{color:var(--ung)}
 <script src="soal.js"></script>
 <script src="tambah.js"></script>
 <script>
-const LV={1:['🟢 Mudah','lv1'],2:['🟡 Sedang','lv2'],3:['🔴 Sulit','lv3']};
+const LV=(typeof LEVELS!=='undefined')?LEVELS:{1:['🟢 Mudah','lv1'],2:['🟡 Sedang','lv2'],3:['🔴 Sulit','lv3']};
+const LVINFO=(typeof LEVEL_INFO!=='undefined')?LEVEL_INFO:[[1,'🟢','Mudah','Pemanasan dan cek konsep dasar','#e3f7ea'],[2,'🟡','Sedang','Soal cerita dan 2–3 langkah','#fff4dc'],[3,'🔴','Sulit','Jebakan dan soal penalaran (HOTS) khas TKA','#fde8e8']];
 const TYPE={pg:'Pilihan Ganda',pgk:'Pilihan Ganda Kompleks',bs:'Benar / Salah'};
 const $=id=>document.getElementById(id);
 const EL=Object.fromEntries(ELEMEN.map(e=>[e.id,e]));
@@ -197,13 +198,13 @@ function home(tab){
   <div class="tabs"><button data-tab="topik" class="${TAB==='topik'?'on':''}">📚 Per Topik</button><button data-tab="level" class="${TAB==='level'?'on':''}">🎚️ Per Level</button><button data-tab="simpan" class="${TAB==='simpan'?'on':''}">📌 Disimpan (${SAVED.length})</button></div>`;
   if(TAB==='topik'){
     h+=`<div class="card"><div class="small">Pilih topik, lalu pilih <b>sub-bagian</b> dan <b>level</b> yang mau didalami. Tekan <b>📌 Simpan</b> di soal yang mau dibahas lagi nanti.</div>
-    <div class="legend"><span class="lvb lv1">🟢 Mudah</span><span class="lvb lv2">🟡 Sedang</span><span class="lvb lv3">🔴 Sulit</span></div></div>`;
+    <div class="legend">${[1,2,3].map(l=>`<span class="lvb ${LV[l][1]}">${LV[l][0]}</span>`).join('')}</div>${typeof KRITERIA!=='undefined'?KRITERIA:''}</div>`;
     ELEMEN.forEach(e=>{h+=`<div class="elh" style="--c:${e.c}">${e.ic} ${e.nama.toUpperCase()}</div>`;
       TOPIK.filter(t=>t.el===e.id).forEach(t=>{const n=t.soal.length,d=t.soal.filter(s=>OK[s.key]).length;
         h+=`<button class="tp" style="--c:${e.c}" data-t="${t.id}"><span class="ic">${t.ic}</span><span><b>${t.nama}</b><small>${t.subs.length} sub-bagian · ${n} soal</small></span><span class="st"><b>${d}/${n}</b><br>${d===n?'⭐⭐⭐':d>=n*.66?'⭐⭐':d>=n*.33?'⭐':'dikuasai'}</span></button>`})});
   }else if(TAB==='level'){
     h+=`<div class="card small">Latihan campuran dari <b>semua topik</b> sesuai level yang dipilih. Urutan soal diacak setiap kali mulai.</div>`;
-    [[1,'🟢','Mudah','Pemanasan dan cek konsep dasar','#e3f7ea'],[2,'🟡','Sedang','Soal cerita dan 2–3 langkah','#fff4dc'],[3,'🔴','Sulit','Jebakan dan soal penalaran (HOTS) khas TKA','#fde8e8']].forEach(([l,ic,nm,ds,bg])=>{
+    LVINFO.forEach(([l,ic,nm,ds,bg])=>{
       const qs=Object.values(BANK).filter(s=>s.lv===l),d=qs.filter(s=>OK[s.key]).length;
       h+=`<button class="lvcard" style="background:${bg}" data-lv="${l}"><span class="ic">${ic}</span><span><b>Level ${nm}</b><small>${ds}<br>${qs.length} soal · dikuasai ${d}</small></span></button>`});
   }else{

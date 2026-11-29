@@ -162,7 +162,7 @@ function init(){
   document.documentElement.style.setProperty('--c',P.warna[0]);document.documentElement.style.setProperty('--c2',P.warna[1]);document.documentElement.style.setProperty('--cl',P.warna[2]);
   ans=Q.map(blank);checked=Q.map(()=>false);tLeft=P.waktu*60;
   const bentuk=[...new Set(Q.map(q=>q.t))].map(t=>TYPE[t]);
-  $('home').innerHTML=`<a class="back" href="../index.html#${P.mapel==='Bahasa Indonesia'?'bahasa-indonesia':'matematika'}">← Semua latihan</a>
+  $('home').innerHTML=`<a class="back" href="../index.html#${({'Bahasa Indonesia':'bahasa-indonesia','Bahasa Inggris':'bahasa-inggris','IPA':'pengayaan','Matematika Pengayaan':'pengayaan'})[P.mapel]||'matematika'}">← Semua latihan</a>
   <div class="hero"><span class="tag">Simulasi TKA · ${P.mapel} · Kelas 6 SD</span><h1>${P.judul}</h1><p>${P.ket||''}</p></div>
   <div class="card"><div class="grid3"><div class="stat"><b>${Q.length}</b><span>Butir soal</span></div><div class="stat"><b>${P.waktu}'</b><span>Menit</span></div><div class="stat"><b>${bentuk.length}</b><span>Bentuk soal</span></div></div>
   <label class="inp" for="nama">Nama kamu</label><input id="nama" type="text" placeholder="Tulis namamu di sini">
