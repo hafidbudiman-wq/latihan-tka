@@ -1,55 +1,51 @@
-/* Simulasi ASAS Bahasa Inggris Kelas 6 – Semester 2 (soal orisinal) */
+/* Simulasi ASAS Bahasa Inggris Kelas 6 – Semester 2 (soal orisinal)
+   Materi mengikuti Super Minds 6 (2nd ed.): Unit 5–9. */
 const PAKET={
-id:'en-2',mapel:'Bahasa Inggris',judul:'Simulasi ASAS Bahasa Inggris Semester 2',ket:'Future (will / going to), jobs & dreams, comparison, places & directions, invitation & announcement',
+id:'en-2',mapel:'Bahasa Inggris',judul:'Simulasi ASAS Bahasa Inggris Semester 2',ket:'Super Minds 6 · Unit 5–9 · ever/never, present perfect vs past, too many/not enough, gerunds, reported speech, question tags, might, 2nd conditional',
 waktu:60,acak:true,warna:['#5f3dc4','#9775fa','#f3f0ff'],
 bagian:['Vocabulary & Grammar','Reading'],
 teks:{
-dream:`<h4>My Dream</h4>
-<p>My name is Farhan. I am in grade 6. When I grow up, I want to be an architect. I love drawing houses and buildings since I was little.</p>
-<p>Next year, I am going to join a drawing club at my new school. I will practice drawing every weekend. I will also study math hard, because architects need math to design strong buildings.</p>
-<p>In the future, I will design a beautiful mosque and a big library for my city. I hope my dream will come true.</p>`,
-map:`<p class="ni"><b>Town Map (from the bus station)</b></p>
-<table><tr><td></td><td style="text-align:center">Library</td><td></td><td style="text-align:center">Hospital</td></tr>
-<tr><td style="text-align:center">🚌 Bus Station →</td><td colspan="3" style="text-align:center">═════ Jalan Merdeka ═════</td></tr>
-<tr><td></td><td style="text-align:center">Bakery</td><td style="text-align:center">Bank</td><td style="text-align:center">Post Office</td></tr></table>
-<p class="ni" style="font-size:13px">Library is opposite the Bakery. Hospital is opposite the Post Office. The Bank is between the Bakery and the Post Office.</p>`,
-ann:`<p style="text-align:center" class="ni"><b>ANNOUNCEMENT</b></p>
-<p class="ni">To all grade 6 students,<br>The school will hold a <b>Career Day</b> on Thursday, 10 April, at 8 a.m. in the school hall. A doctor, a pilot, and a chef will talk about their jobs. Please prepare one question for the speakers and bring a notebook.<br>Students must not bring snacks into the hall.<br><br>The Principal</p>`,
-cmp:`<p class="ni"><b>Three Pets</b></p><table><tr><th>Pet</th><th>Age</th><th>Weight</th><th>Price</th></tr><tr><td>Rabbit</td><td>1 year</td><td>2 kg</td><td>Rp300.000</td></tr><tr><td>Cat</td><td>3 years</td><td>4 kg</td><td>Rp500.000</td></tr><tr><td>Hamster</td><td>6 months</td><td>0.1 kg</td><td>Rp75.000</td></tr></table>`,
-inv:`<p style="text-align:center" class="ni"><b>You're Invited! 🎓</b></p>
-<p class="ni">Dear Classmates,<br>Please come to our <b>Graduation Farewell Party</b>.<br>Date: Saturday, 21 June<br>Time: 9 a.m. – 12 p.m.<br>Place: Bougenville Restaurant, Jl. Sudirman No. 5<br>Please bring a small gift (max Rp20.000) for gift exchange.<br>Please confirm before 15 June to Nisa (class leader).</p>`
+london:`<h4>My First Trip to London</h4>
+<p>Have you ever been to London? I went there last December with my parents. It was very cold! On the first day, we rode a red double-decker bus and saw Big Ben. Then we visited a huge bookshop. I bought two comics there.</p>
+<p>I have never seen so many shops in one street! My mum said that she wanted to visit the market the next day. We also ate fish and chips. I think London is a great city, and I would love to go back one day.</p>
+<p class="ni">— Kirana</p>`,
+invent:`<h4>Nadia's Plant Robot</h4>
+<p>Nadia loves inventing things. Last month, she made a small robot that waters plants. She used a few old toy wheels, a plastic bottle and a tiny motor.</p>
+<p>At first, the robot didn't work well. It gave the plants too much water, and the soil became very wet. Nadia didn't give up. She changed the motor and tested it again. Now the robot gives each plant just the right amount of water.</p>
+<p>"Making mistakes is part of inventing," said Nadia. "If I had more time, I would make a robot that picks fruit!"</p>`,
+arctic:`<h4>Life in the Arctic</h4>
+<p>The Arctic is one of the coldest places on Earth. In winter, the sea is frozen and the sun doesn't rise for many weeks. Polar bears live there. They have thick fur and a layer of fat that keeps them warm. They hunt seals on the ice.</p>
+<p>Today, the Arctic is getting warmer. Scientists say that the summer ice might disappear in the future. If there were no ice, polar bears would find it very hard to catch food. That's why we need to look after our planet.</p>`
 },
 soal:[
-/* ===== VOCABULARY & GRAMMAR ===== */
-{b:0,t:'pg',sub:'Future (will)',q:`<p>Don't worry, I ___ call you tonight.</p>`,o:['will','was','did','am'],ans:0,bh:`tonight = masa depan, janji → <b>will</b> + verb 1.`},
-{b:0,t:'pg',sub:'Be going to',q:`<p>We ___ going to visit the museum next Sunday.</p>`,o:['are','is','am','were'],ans:0,bh:`we + <b>are</b> going to.`},
-{b:0,t:'pg',sub:'Future (will)',q:`<p>Ani will ___ her homework after dinner.</p>`,o:['do','does','did','doing'],ans:0,bh:`will + verb 1 (bentuk asli) → <b>do</b>.`},
-{b:0,t:'pg',sub:'Negative Future',q:`<p>It is raining. We ___ play football this afternoon.</p>`,o:["won't","didn't","weren't","doesn't"],ans:0,bh:`Masa depan negatif → <b>won't</b> (will not) + verb 1.`},
-{b:0,t:'pg',sub:'Jobs',q:`<p>A person who cooks food in a restaurant is a …</p>`,o:['chef','farmer','pilot','tailor'],ans:0,bh:`cooks food in a restaurant → <b>chef</b> (koki).`},
-{b:0,t:'pg',sub:'Jobs',q:`<p>A tailor uses ___ to make clothes.</p>`,o:['a sewing machine','a stethoscope','a hoe','a steering wheel'],ans:0,bh:`tailor = penjahit → menjahit dengan <b>sewing machine</b>.`},
-{b:0,t:'pg',sub:'Article a / an',q:`<p>My uncle is ___ engineer, and my aunt is ___ nurse.</p>`,o:['an – a','a – an','an – an','a – a'],ans:0,bh:`engineer (bunyi vokal) → <b>an</b> · nurse (bunyi konsonan) → <b>a</b>.`},
-{b:0,t:'pg',sub:'Comparative',q:`<p>A car is ___ than a bicycle.</p>`,o:['faster','fast','fastest','more fast'],ans:0,bh:`Membandingkan 2 benda + than → <b>faster</b>.`},
-{b:0,t:'pg',sub:'Superlative',q:`<p>Rina is the ___ student in our class. She always helps everyone.</p>`,o:['kindest','kinder','kind','most kind'],ans:0,bh:`"the … in our class" → superlative: kind → <b>kindest</b>.`},
-{b:0,t:'pg',sub:'Irregular Comparison',q:`<p>This is the ___ movie I have ever seen. I love it!</p>`,o:['best','better','goodest','most good'],ans:0,bh:`good → better → <b>best</b>. "the … ever" → superlative.`},
-{b:0,t:'pg',sub:'Comparative',q:`<p>Math is ___ than Art for me.</p>`,o:['more difficult','difficulter','most difficult','difficultest'],ans:0,bh:`difficult (3 suku kata) → <b>more difficult</b> than.`},
-{b:0,t:'pg',sub:'Places',q:`<p>Mother wants to send a package to Grandma in Surabaya. She goes to the …</p>`,o:['post office','bakery','library','hospital'],ans:0,bh:`mengirim paket → <b>post office</b> (kantor pos).`},
-{b:0,t:'pg',sub:'Directions',q:`<p>"Jalan terus, lalu belok kanan" in English is …</p>`,o:['Go straight, then turn right.','Go back, then turn left.','Turn left, then go straight.','Stop, then turn right.'],ans:0,bh:`jalan terus = <b>go straight</b>, belok kanan = <b>turn right</b>.`},
-{b:0,t:'bs',label:['True','False'],sub:'Grammar Check',q:`<p>Decide True (correct) or False (incorrect)!</p>`,o:['She is going to buy a new bag.','A mouse is biger than a cat.','I will helps my mother tomorrow.'],ans:[true,false,false],bh:`(1) ✅ · (2) big → <b>bigger</b>, dan tikus lebih <b>kecil</b> dari kucing ❌ · (3) will + <b>help</b> (tanpa -s) ❌`},
-{b:0,t:'pgk',sub:'Jobs & Workplaces',q:`<p>Choose all the correct pairs!</p>`,o:['pilot – airport','teacher – school','farmer – hospital'],ans:[0,1],bh:`pilot – airport ✅ · teacher – school ✅ · farmer bekerja di <b>farm</b>/rice field, bukan hospital ❌`},
-/* ===== READING ===== */
-{b:1,teks:'dream',t:'pg',sub:'Detail',q:`<p>What does Farhan want to be?</p>`,o:['An architect','A doctor','An artist','A math teacher'],ans:0,bh:`"I want to be an architect."`},
-{b:1,teks:'dream',t:'pg',sub:'Detail',q:`<p>Why does Farhan study math hard?</p>`,o:['Because architects need math to design strong buildings','Because he wants to be a math teacher','Because math is easy','Because his teacher asked him'],ans:0,bh:`"… because architects need math to design strong buildings."`},
-{b:1,teks:'dream',t:'bs',label:['True','False'],sub:'Future Plans',q:`<p>Decide True or False based on the text!</p>`,o:['Farhan is going to join a drawing club next year.','He will practice drawing every day.','He wants to design a mosque and a library.'],ans:[true,false,true],bh:`Drawing club next year ✅ · Ia berlatih <b>every weekend</b>, bukan setiap hari ❌ · mosque & library ✅`},
-{b:1,teks:'dream',t:'pg',sub:'Vocabulary',q:`<p>"I hope my dream will <b>come true</b>." The phrase "come true" means …</p>`,o:['happen in real life','come back home','be forgotten','become a nightmare'],ans:0,bh:`come true = menjadi kenyataan (terwujud).`},
-{b:1,teks:'map',t:'pg',sub:'Prepositions',q:`<p>What is between the Bakery and the Post Office?</p>`,o:['The Bank','The Library','The Hospital','The Bus Station'],ans:0,bh:`"The Bank is between the Bakery and the Post Office."`},
-{b:1,teks:'map',t:'pg',sub:'Prepositions',q:`<p>The Hospital is ___ the Post Office.</p>`,o:['opposite','next to','behind','inside'],ans:0,bh:`"Hospital is opposite the Post Office." opposite = berseberangan.`},
-{b:1,teks:'map',t:'pgk',sub:'Directions',q:`<p>You walk from the Bus Station along Jalan Merdeka. Choose all the correct statements!</p>`,o:['You will pass the Bakery before the Bank.','The Library is across from the Bakery.','The Post Office is the first building you see.'],ans:[0,1],bh:`Urutan di sisi bawah jalan: Bakery → Bank → Post Office, jadi Bakery dilewati lebih dulu ✅ · Library berseberangan (across from) dengan Bakery ✅ · Post Office adalah bangunan paling jauh ❌`},
-{b:1,teks:'ann',t:'pg',sub:'Announcement',q:`<p>What is the announcement about?</p>`,o:['A Career Day at school','A cooking competition','A trip to the airport','A school holiday'],ans:0,bh:`"The school will hold a Career Day …"`},
-{b:1,teks:'ann',t:'bs',label:['True','False'],sub:'Announcement',q:`<p>Decide True or False!</p>`,o:['A doctor, a pilot, and a chef will speak.','Students may eat snacks in the hall.','Students should prepare a question.'],ans:[true,false,true],bh:`Tiga pembicara ✅ · "must not bring snacks into the hall" ❌ · "prepare one question" ✅`},
-{b:1,teks:'ann',t:'pg',sub:'Announcement',q:`<p>Who wrote the announcement?</p>`,o:['The Principal','A doctor','The grade 6 students','A chef'],ans:0,bh:`Nama di bagian akhir pengumuman: "The Principal" (kepala sekolah).`},
-{b:1,teks:'cmp',t:'pg',sub:'Comparison',q:`<p>Which pet is the heaviest?</p>`,o:['The cat','The rabbit','The hamster','The rabbit and the cat'],ans:0,bh:`heaviest = paling berat → kucing (4 kg).`},
-{b:1,teks:'cmp',t:'pgk',sub:'Comparison',q:`<p>Choose all the correct statements!</p>`,o:['The hamster is the cheapest pet.','The rabbit is older than the cat.','The rabbit is heavier than the hamster.'],ans:[0,2],bh:`Hamster termurah (Rp75.000) ✅ · Kelinci 1 tahun lebih <b>muda</b> dari kucing 3 tahun ❌ · Kelinci 2 kg > hamster 0,1 kg ✅`},
-{b:1,teks:'cmp',t:'pg',sub:'Comparison',q:`<p>The cat is ___ than the rabbit.</p>`,o:['more expensive','cheaper','younger','lighter'],ans:0,bh:`Kucing Rp500.000 > kelinci Rp300.000 → <b>more expensive</b>. Kucing juga lebih tua dan lebih berat, jadi pilihan lain salah.`},
-{b:1,teks:'inv',t:'pg',sub:'Invitation',q:`<p>Where will the farewell party be held?</p>`,o:['At Bougenville Restaurant','At school','At Nisa\'s house','At Jl. Merdeka'],ans:0,bh:`"Place: Bougenville Restaurant, Jl. Sudirman No. 5"`},
-{b:1,teks:'inv',t:'pg',sub:'Invitation',q:`<p>What should the students bring?</p>`,o:['A small gift for gift exchange','Money for the restaurant','A notebook','Snacks to share'],ans:0,bh:`"Please bring a small gift (max Rp20.000) for gift exchange."`}
+{b:0,t:'pg',sub:'Vocabulary: Shops',q:`<p>Mum is ill. Let's go to the ___ to buy some medicine.</p>`,o:['chemist\'s','butcher\'s','bakery','toy shop'],ans:0,bh:`chemist's = apotek.`},
+{b:0,t:'pg',sub:'ever / never',q:`<p>"Have you ___ eaten durian?" "Yes, I have. It was delicious!"</p>`,o:['ever','never','yet','since'],ans:0,bh:`Tanya pengalaman → Have you ever …?`},
+{b:0,t:'pg',sub:'Present perfect vs past simple',q:`<p>We ___ to the zoo two weeks ago.</p>`,o:['went','have gone','have been','go'],ans:0,bh:`"two weeks ago" → past simple.`},
+{b:0,t:'bs',sub:'Present perfect vs past simple',q:`<p>Tentukan Benar atau Salah!</p>`,o:['I have never flown in a helicopter.','She has visited Bali last year.','Did you see the new film yesterday?'],ans:[true,false,true],bh:`"last year" → harus visited (past simple) ❌.`},
+{b:0,t:'pg',sub:'Vocabulary: Tools',q:`<p>You need a ___ to cut wood into two pieces.</p>`,o:['saw','hammer','screwdriver','nail'],ans:0,bh:`saw = gergaji.`},
+{b:0,t:'pg',sub:'too many / not enough',q:`<p>There are ___ people on this bus. I can't move!</p>`,o:['too many','too much','not enough','a little'],ans:0,bh:`people terhitung + berlebihan → too many.`},
+{b:0,t:'pg',sub:'Can you tell me …?',q:`<p>Can you tell me what this button ___?</p>`,o:['does','do does','is do','did does'],ans:0,bh:`Pertanyaan tidak langsung: what + this button + does.`},
+{b:0,t:'pg',sub:'Vocabulary: Moon landing',q:`<p>The rocket ___ at 9 a.m. and flew up into the sky.</p>`,o:['launched','landed','orbited','floated'],ans:0,bh:`launch = meluncur (berangkat naik ke langit).`},
+{b:0,t:'pg',sub:'Gerunds',q:`<p>My little brother enjoys ___ stories about space.</p>`,o:['reading','read','to reading','reads'],ans:0,bh:`enjoy + V-ing.`},
+{b:0,t:'pg',sub:'Reported speech',q:`<p>"I am an engineer," said Alex. → Alex said that he ___ an engineer.</p>`,o:['was','is','am','were'],ans:0,bh:`am → was; I → he.`},
+{b:0,t:'pg',sub:'Vocabulary: Arctic',q:`<p>A ___ is a house made of blocks of snow.</p>`,o:['igloo','sledge','husky','iceberg'],ans:0,bh:`igloo = rumah salju.`},
+{b:0,t:'pg',sub:'Question tags',q:`<p>The seals are sleeping on the ice, ___?</p>`,o:['aren\'t they','are they','isn\'t it','don\'t they'],ans:0,bh:`Positif (are) → tag negatif: aren't they.`},
+{b:0,t:'pg',sub:'may / might',q:`<p>I'm not sure, but we ___ see a polar bear today.</p>`,o:['might','must','did','have'],ans:0,bh:`Tidak pasti → might + V1.`},
+{b:0,t:'pg',sub:'Vocabulary: Natural features',q:`<p>Water falls from the top of a cliff. It is a ___.</p>`,o:['waterfall','valley','swamp','desert'],ans:0,bh:`waterfall = air terjun.`},
+{b:0,t:'pg',sub:'2nd conditional',q:`<p>If I ___ a time machine, I would visit the Jurassic Age.</p>`,o:['had','have','will have','has'],ans:0,bh:`If + past simple (had), would + V1.`},
+{b:0,t:'pg',sub:'2nd conditional questions',q:`<p>What would you do if you ___ a dinosaur in your garden?</p>`,o:['saw','see','will see','seen'],ans:0,bh:`Bagian if dalam 2nd conditional → V2 (saw).`},
+{b:0,t:'bs',sub:'Question tags',q:`<p>Tentukan Benar atau Salah!</p>`,o:['It isn\'t very cold today, is it?','You were at the museum, weren\'t you?','The film was boring, was it?'],ans:[true,true,false],bh:`Positif (was) → tag negatif: wasn't it ❌.`},
+{b:1,teks:'london',t:'pg',sub:'Detail',q:`<p>When did Kirana go to London?</p>`,o:['Last December','Next December','Last summer','She has never been there'],ans:0,bh:`"I went there last December."`},
+{b:1,teks:'london',t:'pg',sub:'Detail',q:`<p>Where did Kirana buy two comics?</p>`,o:['At a bookshop','At the market','On the bus','At Big Ben'],ans:0,bh:`"We visited a huge bookshop. I bought two comics there."`},
+{b:1,teks:'london',t:'pg',sub:'Reported speech',q:`<p>"I want to visit the market tomorrow," said Mum. How is it written in the text?</p>`,o:['My mum said that she wanted to visit the market the next day.','My mum said that I want to visit the market tomorrow.','My mum says she wants the market.','My mum said that she will visit the market tomorrow.'],ans:0,bh:`want → wanted, I → she, tomorrow → the next day.`},
+{b:1,teks:'london',t:'bs',sub:'True / False',q:`<p>Tentukan Benar atau Salah sesuai teks!</p>`,o:['Kirana rode a double-decker bus.','The weather was warm in London.','Kirana would like to go to London again.'],ans:[true,false,true],bh:`"It was very cold!" ❌. Pernyataan 1 dan 3 sesuai ✅✅.`},
+{b:1,teks:'invent',t:'pg',sub:'Detail',q:`<p>What does Nadia's robot do?</p>`,o:['It waters plants.','It picks fruit.','It cleans the floor.','It cooks food.'],ans:0,bh:`"She made a small robot that waters plants." Robot pemetik buah baru angan-angan.`},
+{b:1,teks:'invent',t:'pg',sub:'Problem',q:`<p>What was the problem at first?</p>`,o:['The robot gave the plants too much water.','The robot gave the plants not enough water.','The robot had too many wheels.','Nadia lost the motor.'],ans:0,bh:`"It gave the plants too much water, and the soil became very wet."`},
+{b:1,teks:'invent',t:'pgk',sub:'Detail',q:`<p>What did Nadia use to make the robot? <b>Pilih dua jawaban!</b></p>`,o:['old toy wheels','a plastic bottle','a hammer','a telescope'],ans:[0,1],bh:`"She used a few old toy wheels, a plastic bottle and a tiny motor."`},
+{b:1,teks:'invent',t:'pg',sub:'Value',q:`<p>What can we learn from Nadia?</p>`,o:['Don\'t give up when you make a mistake.','Never try new things.','Robots are always perfect.','Plants don\'t need water.'],ans:0,bh:`"Nadia didn't give up … Making mistakes is part of inventing."`},
+{b:1,teks:'arctic',t:'pg',sub:'Detail',q:`<p>What keeps polar bears warm?</p>`,o:['Thick fur and a layer of fat','The sun','Igloos','Warm sea water'],ans:0,bh:`"They have thick fur and a layer of fat that keeps them warm."`},
+{b:1,teks:'arctic',t:'pg',sub:'Detail',q:`<p>What do polar bears hunt on the ice?</p>`,o:['Seals','Huskies','Fish in rivers','Penguins'],ans:0,bh:`"They hunt seals on the ice."`},
+{b:1,teks:'arctic',t:'pg',sub:'Inference',q:`<p>"Scientists say that the summer ice <u>might</u> disappear." This means the ice …</p>`,o:['possibly will disappear','has already disappeared','will never disappear','is getting thicker'],ans:0,bh:`might = mungkin (belum pasti).`},
+{b:1,teks:'arctic',t:'pg',sub:'Cause and effect',q:`<p>According to the text, what would happen if there were no ice?</p>`,o:['Polar bears would find it hard to catch food.','Polar bears would catch more seals.','The Arctic would become colder.','The sun would never rise.'],ans:0,bh:`"If there were no ice, polar bears would find it very hard to catch food."`},
+{b:1,teks:'arctic',t:'pg',sub:'Main idea',q:`<p>What is the main message of the last paragraph?</p>`,o:['We need to look after our planet.','Polar bears like warm weather.','Seals live in the desert.','Ice is not important.'],ans:0,bh:`Paragraf terakhir ditutup dengan "we need to look after our planet."`}
 ]};

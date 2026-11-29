@@ -1,57 +1,51 @@
-/* Simulasi ASAS Bahasa Inggris Kelas 6 – Semester 1 (soal orisinal) */
+/* Simulasi ASAS Bahasa Inggris Kelas 6 – Semester 1 (soal orisinal)
+   Materi mengikuti Super Minds 6 (2nd ed.): Back to school, Unit 1–4. */
 const PAKET={
-id:'en-1',mapel:'Bahasa Inggris',judul:'Simulasi ASAS Bahasa Inggris Semester 1',ket:'Past tense, past activities & feelings, WH-questions, recount text',
+id:'en-1',mapel:'Bahasa Inggris',judul:'Simulasi ASAS Bahasa Inggris Semester 1',ket:'Super Minds 6 · Back to school – Unit 4 · already/yet, which/who/where, for/since, need to, will, past passive, could, present continuous (future)',
 waktu:60,acak:true,warna:['#0c8599','#3bc9db','#e3fafc'],
 bagian:['Vocabulary & Grammar','Reading'],
 teks:{
-farm:`<h4>A Day at the Farm</h4>
-<p>Last Saturday, my class went on a field trip to a dairy farm in Lembang. We arrived at nine o'clock in the morning. The weather was cool and fresh.</p>
-<p>First, the farmer showed us how to feed the cows. Then, we tried to milk a cow. It was difficult, but it was fun! After that, we planted strawberry seeds in small pots. We took the pots home.</p>
-<p>At noon, we ate lunch together under a big tree. We drank fresh milk from the farm. It was delicious. We went back to school at two o'clock. Everyone was tired but happy.</p>`,
-diary:`<p class="ni"><b>Dear Diary,</b></p>
-<p class="ni">Sunday, 12 October</p>
-<p>Today was a bad day. In the morning, I lost my favorite pencil case. I looked for it everywhere, but I didn't find it. I was very sad.</p>
-<p>In the afternoon, my brother found it under the sofa! I was so surprised. I thanked him and gave him a chocolate bar. In the evening, we watched a funny movie together. In the end, today was not so bad after all.</p>
-<p class="ni">Rani</p>`,
-kitten:`<h4>The Lost Kitten</h4>
-<p>One rainy evening, Dimas heard a small sound outside his house. He opened the door and saw a tiny gray kitten. It was wet and shaking. Dimas felt sorry for it.</p>
-<p>He brought the kitten inside and dried it with a towel. His mother gave it some warm milk. The next morning, Dimas put a notice on the wall near the mosque: "FOUND: a small gray kitten."</p>
-<p>Two days later, a girl named Salsa came to his house. "That is my kitten, Mochi!" she said happily. Dimas was a little sad because he liked the kitten, but he was glad that Mochi was home again.</p>`,
-dialog:`<p class="ni"><b>Tika</b>: Hi, Raka! You look happy today.<br><b>Raka</b>: Yes! I went to the bookstore yesterday and bought a new comic.<br><b>Tika</b>: Really? What comic did you buy?<br><b>Raka</b>: A science comic about the solar system.<br><b>Tika</b>: Wow, can I borrow it after you finish reading it?<br><b>Raka</b>: Sure!</p>`
+cove:`<h4>Captain Sari and the Hidden Cove</h4>
+<p>Captain Sari has sailed the seas for twenty years. Her crew has worked with her since they were young. Last month, they found an old map in a wooden chest. The map was drawn by a famous pirate a long time ago.</p>
+<p>The map showed a small island with a hidden cove. When they arrived, they found a lot of gold coins and a few silver cups. "This treasure belongs to the people of the island," said Captain Sari. "We need to give it back." The crew agreed. The island people were so happy that they invited the crew to a big dinner.</p>`,
+games:`<h4>Our Sports Day Plans</h4>
+<p class="ni">Hi Bima,</p>
+<p>Guess what? Our school is having a Mini Olympics next Friday! I'm taking part in the high jump and the 100-metre race. My sister Nadia is doing gymnastics. She has practised every day since the holiday.</p>
+<p>The weather could be very hot, so the teachers are starting the games at seven o'clock in the morning. We don't need to bring lunch because the school will give us food. Can you come and watch? It will be fun!</p>
+<p class="ni">Your friend,<br>Daffa</p>`,
+egypt:`<h4>A Trip Back in Time</h4>
+<p>In our history lesson, we learned about Ancient Egypt. The pyramids were built more than 4,500 years ago. They were made of huge stone blocks. Each block was moved by many workers.</p>
+<p>The pharaohs were buried in tombs with a lot of treasure. People also put a little food and a few toys in the tombs. They believed the pharaoh would need them in the next life. Today, many of these objects are kept in museums so that everyone can learn about them.</p>`
 },
 soal:[
-/* ===== VOCABULARY & GRAMMAR ===== */
-{b:0,t:'pg',sub:'Simple Past',q:`<p>My mother ___ a delicious cake last night.</p>`,o:['made','make','makes','making'],ans:0,bh:`<i>Last night</i> = masa lalu. make → <b>made</b> (irregular).`},
-{b:0,t:'pg',sub:'Was / Were',q:`<p>I ___ sick yesterday, so I stayed at home.</p>`,o:['was','were','am','did'],ans:0,bh:`Subjek I + lampau → <b>was</b>.`},
-{b:0,t:'pg',sub:'Was / Were',q:`<p>Andi and Beni ___ in the library this morning.</p>`,o:['were','was','is','did'],ans:0,bh:`Andi and Beni = mereka (jamak) → <b>were</b>.`},
-{b:0,t:'pg',sub:'Irregular Verbs',q:`<p>The past form of <b>buy</b> is …</p>`,o:['bought','buyed','brought','buys'],ans:0,bh:`buy – <b>bought</b>. (brought adalah bentuk lampau dari <i>bring</i>.)`},
-{b:0,t:'pg',sub:'Negative Sentence',q:`<p>We ___ watch TV last night because there was a blackout.</p>`,o:["didn't","wasn't","don't","weren't"],ans:0,bh:`Negatif simple past dengan kata kerja (watch) → <b>didn't</b> + verb 1.`},
-{b:0,t:'pg',sub:'Question',q:`<p>___ Sari go to the party last Saturday?</p>`,o:['Did','Was','Does','Were'],ans:0,bh:`Pertanyaan dengan kata kerja <i>go</i> di masa lalu → <b>Did</b> + S + verb 1.`},
-{b:0,t:'pg',sub:'WH-Question',q:`<p>A: ___ did you meet at the mall?<br>B: I met my English teacher.</p>`,o:['Who','Where','When','What'],ans:0,bh:`Jawabannya orang (my English teacher) → <b>Who</b>.`},
-{b:0,t:'pg',sub:'WH-Question',q:`<p>A: ___ did your family go to Bali?<br>B: Last December.</p>`,o:['When','Where','Who','Why'],ans:0,bh:`Jawabannya waktu (last December) → <b>When</b>.`},
-{b:0,t:'pg',sub:'Feelings',q:`<p>Tono's bicycle was stolen. He felt very ___.</p>`,o:['sad','happy','proud','excited'],ans:0,bh:`Sepeda dicuri → perasaan <b>sad</b> (sedih).`},
-{b:0,t:'pg',sub:'Feelings',q:`<p>Lisa saw a big snake in the garden. She screamed and ran away. She was ___.</p>`,o:['scared','bored','proud','sleepy'],ans:0,bh:`Melihat ular besar lalu menjerit dan lari → <b>scared</b> (takut).`},
-{b:0,t:'bs',label:['True','False'],sub:'Grammar Check',q:`<p>Decide whether each sentence is <b>True</b> (correct) or <b>False</b> (incorrect)!</p>`,
-o:['She studied hard for the test last week.','They was at the beach yesterday.',"He didn't ate his breakfast."],ans:[true,false,false],
-bh:`(1) studied ✅<br>(2) They → <b>were</b> ❌<br>(3) didn't + <b>eat</b> (verb 1), bukan ate ❌`},
-{b:0,t:'pgk',sub:'Regular Verbs',q:`<p>Choose all the correct past forms!</p>`,o:['cry → cried','stop → stopped','plan → planed'],ans:[0,1],bh:`cry → cried ✅ (y → ied) · stop → stopped ✅ (p digandakan) · plan → <b>planned</b> (n digandakan) ❌`},
-{b:0,t:'pg',sub:'Arrange Words',q:`<p>Arrange the words: <b>went – yesterday – to – the – I – market</b></p>`,o:['I went to the market yesterday.','Yesterday I to the market went.','I to the market went yesterday.','The market I went to yesterday.'],ans:0,bh:`Pola: Subject (I) + Verb (went) + Tempat (to the market) + Waktu (yesterday).`},
-{b:0,t:'pg',sub:'Time Signal',q:`<p>Which word shows the <b>past</b>?</p>`,o:['two days ago','tomorrow','next week','every day'],ans:0,bh:`<i>ago</i> = yang lalu. Two days ago = dua hari yang lalu.`},
-{b:0,t:'pg',sub:'Holiday Activities',q:`<p>🏔️ Last holiday, we ___ a mountain. It was tiring but beautiful.</p>`,o:['climbed','climb','climbs','climbing'],ans:0,bh:`Last holiday → lampau → climb + ed = <b>climbed</b>.`},
-/* ===== READING ===== */
-{b:1,teks:'farm',t:'pg',sub:'Detail',q:`<p>Where did the class go?</p>`,o:['To a dairy farm in Lembang','To a strawberry shop','To a zoo','To a school in Lembang'],ans:0,bh:`Kalimat pertama: "… a field trip to a dairy farm in Lembang."`},
-{b:1,teks:'farm',t:'pg',sub:'Sequence',q:`<p>What did the students do after they tried to milk a cow?</p>`,o:['They planted strawberry seeds.','They fed the cows.','They ate lunch.','They went back to school.'],ans:0,bh:`"Then, we tried to milk a cow … <b>After that</b>, we planted strawberry seeds."`},
-{b:1,teks:'farm',t:'bs',label:['True','False'],sub:'Detail',q:`<p>Decide True or False based on the text!</p>`,o:['The weather was hot.','The students took the pots home.','They drank fresh milk at lunch.'],ans:[false,true,true],bh:`The weather was <b>cool and fresh</b> ❌ · took the pots home ✅ · drank fresh milk ✅`},
-{b:1,teks:'farm',t:'pg',sub:'Vocabulary',q:`<p>"It was <b>delicious</b>." The word "delicious" means …</p>`,o:['very tasty','very cold','very expensive','very bad'],ans:0,bh:`delicious = lezat/enak (very tasty).`},
-{b:1,teks:'farm',t:'pg',sub:'Main Idea',q:`<p>What is the text mainly about?</p>`,o:["The students' fun field trip to a farm",'How to grow strawberries','The life of a farmer','A cow that gives milk'],ans:0,bh:`Teks recount ini menceritakan pengalaman karya wisata ke peternakan dari awal sampai akhir.`},
-{b:1,teks:'diary',t:'pg',sub:'Detail',q:`<p>Where did Rani's brother find the pencil case?</p>`,o:['Under the sofa','In the kitchen','In her bag','At school'],ans:0,bh:`"In the afternoon, my brother found it <b>under the sofa</b>!"`},
-{b:1,teks:'diary',t:'pgk',sub:'Feelings',q:`<p>Choose all of Rani's feelings that are mentioned in the diary!</p>`,o:['sad','surprised','angry'],ans:[0,1],bh:`"I was very sad" ✅ · "I was so surprised" ✅ · angry tidak disebut ❌`},
-{b:1,teks:'diary',t:'pg',sub:'Inference',q:`<p>Why did Rani give her brother a chocolate bar?</p>`,o:['To thank him for finding her pencil case','Because it was his birthday','Because he was sad','To ask him to watch a movie'],ans:0,bh:`"I thanked him and gave him a chocolate bar" → sebagai ucapan terima kasih karena menemukan kotak pensilnya.`},
-{b:1,teks:'diary',t:'pg',sub:'Main Idea',q:`<p>"In the end, today was not so bad after all." This means …</p>`,o:['The day became better in the end.','The whole day was terrible.','Rani lost her pencil case again.','Rani did not like the movie.'],ans:0,bh:`Hari yang awalnya buruk berakhir baik (kotak pensil ketemu, nonton film lucu bersama).`},
-{b:1,teks:'kitten',t:'pg',sub:'Detail',q:`<p>What color was the kitten?</p>`,o:['Gray','White','Black','Orange'],ans:0,bh:`"… saw a tiny <b>gray</b> kitten."`},
-{b:1,teks:'kitten',t:'pg',sub:'Sequence',q:`<p>What did Dimas do the next morning?</p>`,o:['He put a notice near the mosque.','He gave the kitten to his friend.','He dried the kitten with a towel.','He bought a new kitten.'],ans:0,bh:`"The next morning, Dimas put a notice on the wall near the mosque." Mengeringkan kucing dilakukan pada malam sebelumnya.`},
-{b:1,teks:'kitten',t:'bs',label:['True','False'],sub:'Detail & Inference',q:`<p>Decide True or False!</p>`,o:["The kitten's name was Mochi.",'Salsa came to Dimas\'s house the next day.','Dimas was kind to the kitten.'],ans:[true,false,true],bh:`Nama kucingnya Mochi ✅ · Salsa datang <b>two days later</b>, bukan keesokan harinya ❌ · Dimas merawat kucing → baik hati ✅`},
-{b:1,teks:'kitten',t:'pg',sub:'Feelings',q:`<p>How did Dimas feel at the end of the story?</p>`,o:['A little sad but glad','Very angry','Scared','Bored'],ans:0,bh:`"Dimas was a little sad … but he was glad that Mochi was home again."`},
-{b:1,teks:'dialog',t:'pg',sub:'Dialogue',q:`<p>What did Raka buy yesterday?</p>`,o:['A science comic','A novel','A dictionary','A pencil case'],ans:0,bh:`"A science comic about the solar system."`},
-{b:1,teks:'dialog',t:'pg',sub:'Dialogue',q:`<p>"Can I borrow it after you finish reading it?" Tika wants to …</p>`,o:['read Raka\'s comic later','buy a new comic','go to the bookstore now','give Raka a comic'],ans:0,bh:`borrow = meminjam. Tika ingin meminjam komik Raka setelah Raka selesai membacanya.`}
+{b:0,t:'pg',sub:'Vocabulary',q:`<p>Please put your rubbish in the ___ next to the bench.</p>`,o:['bin','fence','gate','path'],ans:0,bh:`bin = tempat sampah.`},
+{b:0,t:'pg',sub:'already / yet',q:`<p>"Is Rina coming?" "She has ___ left. She is on her way now."</p>`,o:['already','yet','since','for'],ans:0,bh:`Kalimat positif → already, letaknya sebelum V3.`},
+{b:0,t:'pg',sub:'already / yet',q:`<p>I haven't read the new library book ___.</p>`,o:['yet','already','ever','since'],ans:0,bh:`Kalimat negatif → yet di akhir.`},
+{b:0,t:'pg',sub:'which / who / where',q:`<p>The canteen is the place ___ we buy snacks.</p>`,o:['where','who','which','what'],ans:0,bh:`Tempat + kalimat lengkap → where.`},
+{b:0,t:'pg',sub:'which / who / where',q:`<p>I like the robot ___ can draw pictures.</p>`,o:['which','who','where','when'],ans:0,bh:`robot = benda → which.`},
+{b:0,t:'pg',sub:'Vocabulary: Pirates',q:`<p>The pirates kept their gold coins in a big wooden ___.</p>`,o:['chest','parrot','flag','sword'],ans:0,bh:`chest = peti.`},
+{b:0,t:'pg',sub:'for / since',q:`<p>Ayu has had her bicycle ___ two years.</p>`,o:['for','since','ago','in'],ans:0,bh:`two years = lamanya → for.`},
+{b:0,t:'pg',sub:'How long',q:`<p>"___ have you lived in this house?" "Since I was a baby."</p>`,o:['How long','How old','How much','When did'],ans:0,bh:`Jawaban "since …" → How long.`},
+{b:0,t:'bs',sub:'for / since',q:`<p>Tentukan Benar atau Salah!</p>`,o:['They have been friends since 2022.','He has studied English since three years.','I have known Mr Budi for a long time.'],ans:[true,false,true],bh:`three years = lamanya → harus for ❌.`},
+{b:0,t:'pg',sub:'Vocabulary: Travel',q:`<p>Don't forget to put on your ___ when you sit in the car.</p>`,o:['seat belt','platform','luggage','ticket'],ans:0,bh:`seat belt = sabuk pengaman.`},
+{b:0,t:'pg',sub:'need to',q:`<p>The tickets are free, so we ___ pay.</p>`,o:['don\'t need to','need to','needs to','will need'],ans:0,bh:`Gratis → tidak perlu bayar.`},
+{b:0,t:'pg',sub:'will / won\'t',q:`<p>I think flying taxis ___ be very expensive at first.</p>`,o:['will','are','did','have'],ans:0,bh:`Prediksi → will + V1.`},
+{b:0,t:'pg',sub:'Past passive',q:`<p>This mummy ___ in a tomb near the river Nile.</p>`,o:['was found','found','were found','is find'],ans:0,bh:`Tunggal + passive lampau → was + V3.`},
+{b:0,t:'pg',sub:'a few / a little',q:`<p>Can I have ___ sugar in my tea, please?</p>`,o:['a little','a few','many','few'],ans:0,bh:`sugar tak terhitung → a little.`},
+{b:0,t:'pg',sub:'could',q:`<p>Look at those dark clouds. It ___ rain soon.</p>`,o:['could','did','has','was'],ans:0,bh:`Kemungkinan → could + V1.`},
+{b:0,t:'pg',sub:'Present continuous (future)',q:`<p>Rafi ___ in a swimming competition next Saturday.</p>`,o:['is swimming','swam','swims','has swum'],ans:0,bh:`Rencana pasti di masa depan → is + V-ing.`},
+{b:0,t:'pg',sub:'Vocabulary: Sports',q:`<p>In ___, people use oars to move a boat on the water.</p>`,o:['rowing','diving','cycling','javelin'],ans:0,bh:`rowing = dayung.`},
+{b:1,teks:'cove',t:'pg',sub:'Detail',q:`<p>How long has Captain Sari sailed the seas?</p>`,o:['For twenty years','Since last month','For a few days','Since she found the map'],ans:0,bh:`"Captain Sari has sailed the seas for twenty years."`},
+{b:1,teks:'cove',t:'pg',sub:'Past passive',q:`<p>Who drew the map?</p>`,o:['A famous pirate','Captain Sari','The crew','The island people'],ans:0,bh:`"The map was drawn by a famous pirate."`},
+{b:1,teks:'cove',t:'bs',sub:'True / False',q:`<p>Tentukan Benar atau Salah sesuai teks!</p>`,o:['The crew found more gold coins than silver cups.','Captain Sari kept the treasure for herself.','The island people invited the crew to dinner.'],ans:[true,false,true],bh:`a lot of gold coins > a few silver cups ✅. Harta dikembalikan ❌. Ada undangan makan malam ✅.`},
+{b:1,teks:'cove',t:'pg',sub:'Value',q:`<p>What is the value (moral) of the story?</p>`,o:['Being honest','Being fast','Being rich','Being brave in a fight'],ans:0,bh:`Mengembalikan harta kepada pemiliknya = jujur (being honest), sesuai value Unit 1.`},
+{b:1,teks:'games',t:'pg',sub:'Detail',q:`<p>When is the Mini Olympics?</p>`,o:['Next Friday','Last Friday','Every day','In the holiday'],ans:0,bh:`"Our school is having a Mini Olympics next Friday!"`},
+{b:1,teks:'games',t:'pg',sub:'Reason',q:`<p>Why are the games starting at seven o'clock?</p>`,o:['Because the weather could be very hot.','Because the students need to bring lunch.','Because Nadia is doing gymnastics.','Because Bima is coming.'],ans:0,bh:`"The weather could be very hot, so the teachers are starting the games at seven o'clock."`},
+{b:1,teks:'games',t:'pgk',sub:'Detail',q:`<p>Which events is Daffa taking part in? <b>Pilih dua jawaban!</b></p>`,o:['high jump','100-metre race','gymnastics','diving'],ans:[0,1],bh:`"I'm taking part in the high jump and the 100-metre race." Gymnastics adalah lomba Nadia.`},
+{b:1,teks:'games',t:'pg',sub:'Text type',q:`<p>What kind of text is it?</p>`,o:['A letter/email to a friend','A news report','A recipe','A poem'],ans:0,bh:`Ada salam pembuka (Hi Bima) dan penutup (Your friend, Daffa).`},
+{b:1,teks:'egypt',t:'pg',sub:'Detail',q:`<p>What were the pyramids made of?</p>`,o:['Huge stone blocks','Gold coins','Wood','Sand and water'],ans:0,bh:`"They were made of huge stone blocks."`},
+{b:1,teks:'egypt',t:'pg',sub:'Reason',q:`<p>Why did people put food and toys in the tombs?</p>`,o:['They believed the pharaoh would need them in the next life.','They wanted to sell them later.','They had too many toys at home.','The museum asked them to.'],ans:0,bh:`"They believed the pharaoh would need them in the next life."`},
+{b:1,teks:'egypt',t:'pg',sub:'Vocabulary in context',q:`<p>"The pharaohs were <u>buried</u> in tombs." The underlined word means …</p>`,o:['dikuburkan','dibangun','dijual','dicuri'],ans:0,bh:`buried = dikuburkan (bury – buried).`},
+{b:1,teks:'egypt',t:'bs',sub:'True / False',q:`<p>Tentukan Benar atau Salah sesuai teks!</p>`,o:['The pyramids were built less than 1,000 years ago.','Each stone block was moved by many workers.','Today we can see objects from the tombs in museums.'],ans:[false,true,true],bh:`Lebih dari 4.500 tahun lalu ❌. Pernyataan 2 dan 3 sesuai teks ✅✅.`},
+{b:1,teks:'egypt',t:'pg',sub:'Main idea',q:`<p>What is the text mainly about?</p>`,o:['The pyramids and tombs of Ancient Egypt','How to visit a museum','A pharaoh\'s favourite food','Modern Egyptian cities'],ans:0,bh:`Seluruh teks membahas piramida dan makam firaun.`}
 ]};
