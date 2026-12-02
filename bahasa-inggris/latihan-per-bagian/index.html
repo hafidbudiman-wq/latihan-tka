@@ -21,7 +21,7 @@ a{color:var(--ung)}
 .card{background:#fff;border-radius:18px;padding:16px;margin-top:14px;box-shadow:0 2px 10px rgba(60,30,120,.06)}
 .legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .lvb{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px}
-.lv1{background:#e3f7ea;color:#1f9d55}.lv2{background:#fff4dc;color:#b07000}.lv3{background:#fde8e8;color:#c33}
+.lv1{background:#e3f7ea;color:#1f9d55}.lv2{background:#fff4dc;color:#b07000}.lv3{background:#fde8e8;color:#c33}.lv4{background:#f3e8ff;color:#7b2cbf}
 .elh{margin:24px 4px 8px;font-weight:800;font-size:16px;color:var(--c)}
 .tp{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:0;border-left:6px solid var(--c);border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 2px 10px rgba(60,30,120,.06);color:var(--ink);font-size:16px}
 .tp .ic{font-size:28px;flex:none}
@@ -138,9 +138,11 @@ a{color:var(--ung)}
 <div id="vDone" class="wrap hidden"></div>
 
 <script src="soal.js"></script>
+<script src="sulit.js"></script>
 <script src="tambah.js"></script>
 <script>
 const LV=(typeof LEVELS!=='undefined')?LEVELS:{1:['🟢 Mudah','lv1'],2:['🟡 Sedang','lv2'],3:['🔴 Sulit','lv3']};
+const LVK=Object.keys(LV).map(Number);
 const LVINFO=(typeof LEVEL_INFO!=='undefined')?LEVEL_INFO:[[1,'🟢','Mudah','Pemanasan dan cek konsep dasar','#e3f7ea'],[2,'🟡','Sedang','Soal cerita dan 2–3 langkah','#fff4dc'],[3,'🔴','Sulit','Jebakan dan soal penalaran (HOTS) khas TKA','#fde8e8']];
 const TYPE={pg:'Pilihan Ganda',pgk:'Pilihan Ganda Kompleks',bs:'Benar / Salah'};
 const $=id=>document.getElementById(id);
@@ -198,7 +200,7 @@ function home(tab){
   <div class="tabs"><button data-tab="topik" class="${TAB==='topik'?'on':''}">📚 Per Topik</button><button data-tab="level" class="${TAB==='level'?'on':''}">🎚️ Per Level</button><button data-tab="simpan" class="${TAB==='simpan'?'on':''}">📌 Disimpan (${SAVED.length})</button></div>`;
   if(TAB==='topik'){
     h+=`<div class="card"><div class="small">Pilih topik, lalu pilih <b>sub-bagian</b> dan <b>level</b> yang mau didalami. Tekan <b>📌 Simpan</b> di soal yang mau dibahas lagi nanti.</div>
-    <div class="legend">${[1,2,3].map(l=>`<span class="lvb ${LV[l][1]}">${LV[l][0]}</span>`).join('')}</div>${typeof KRITERIA!=='undefined'?KRITERIA:''}</div>`;
+    <div class="legend">${LVK.map(l=>`<span class="lvb ${LV[l][1]}">${LV[l][0]}</span>`).join('')}</div>${typeof KRITERIA!=='undefined'?KRITERIA:''}</div>`;
     ELEMEN.forEach(e=>{h+=`<div class="elh" style="--c:${e.c}">${e.ic} ${e.nama.toUpperCase()}</div>`;
       TOPIK.filter(t=>t.el===e.id).forEach(t=>{const n=t.soal.length,d=t.soal.filter(s=>OK[s.key]).length;
         h+=`<button class="tp" style="--c:${e.c}" data-t="${t.id}"><span class="ic">${t.ic}</span><span><b>${t.nama}</b><small>${t.subs.length} sub-bagian · ${n} soal</small></span><span class="st"><b>${d}/${n}</b><br>${d===n?'⭐⭐⭐':d>=n*.66?'⭐⭐':d>=n*.33?'⭐':'dikuasai'}</span></button>`})});
@@ -238,7 +240,7 @@ function setup(id,keep){
    ${T.subs.map(([k,n])=>`<button class="chip ${fSub===k?'on':''}" data-sub="${k}">${n} <small>(${T.soal.filter(s=>s.sub===k).length})</small></button>`).join('')}</div>
    <div style="margin-top:14px"><b>2. Pilih level</b></div><div class="chips">
    <button class="chip ${!fLv?'on':''}" data-flv="0">Semua <small>(${bySub.length})</small></button>
-   ${[1,2,3].map(l=>`<button class="chip ${fLv===l?'on':''}" data-flv="${l}">${LV[l][0]} <small>(${bySub.filter(s=>s.lv===l).length})</small></button>`).join('')}</div>
+   ${LVK.map(l=>`<button class="chip ${fLv===l?'on':''}" data-flv="${l}">${LV[l][0]} <small>(${bySub.filter(s=>s.lv===l).length})</small></button>`).join('')}</div>
    <div class="actions"><button class="btn" id="go" style="background:${E.c}" ${list.length?'':'disabled'}>${list.length?`Mulai ${list.length} soal →`:'Belum ada soal untuk pilihan ini'}</button></div></div>`;
   $('vHome').innerHTML=h;
   $('bk').onclick=e=>{e.preventDefault();home('topik')};
@@ -299,7 +301,7 @@ $('bHome').onclick=()=>ASAL==='topik'?setup(T.id,1):home(ASAL==='simpan'?'simpan
 function done(){
   const ok=Q.map((_,i)=>chk[i]&&correct(i)),n=ok.filter(Boolean).length,N=Q.length;
   const salah=Q.filter((s,i)=>!ok[i]),salahBlmSimpan=salah.filter(s=>!isSaved(s.key));
-  const per=[1,2,3].map(l=>{const ix=Q.map((s,i)=>s.lv===l?i:-1).filter(i=>i>=0);return [l,ix.filter(i=>ok[i]).length,ix.length]}).filter(x=>x[2]);
+  const per=LVK.map(l=>{const ix=Q.map((s,i)=>s.lv===l?i:-1).filter(i=>i>=0);return [l,ix.filter(i=>ok[i]).length,ix.length]}).filter(x=>x[2]);
   const pct=n/N;const msg=pct===1?'Sempurna! Kamu sudah menguasai ini 🏆':pct>=.7?'Bagus! Ulangi soal yang salah supaya makin mantap 🌟':'Tidak apa-apa! Simpan soal yang salah, lalu pelajari pembahasannya 💪';
   const unans=chk.filter(x=>!x).length;
   show('vDone');
