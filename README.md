@@ -15,6 +15,8 @@ Kumpulan aplikasi latihan Tes Kemampuan Akademik (TKA) Kelas 6 SD, lengkap denga
 | Bahasa Indonesia | Simulasi Paket 6, 7 & 8 (adaptasi Prediksi TKA Al Azhar 20 Cibubur) | `sim/data/bi-6.js`, `bi-7.js`, `bi-8.js` |
 | Bahasa Inggris | Latihan per Unit Super Minds 6 (10 unit, 120 soal, 4 level) | `bahasa-inggris/latihan-per-bagian/` |
 | Bahasa Inggris | Simulasi ASAS Semester 1 & 2 (Super Minds 6, 40 soal per paket) | `sim/data/en-1.js`, `en-2.js` |
+| Matematika | Simulasi ASAS Semester 1 & 2 (40 soal per paket) | `sim/data/mtk-asas-1.js`, `mtk-asas-2.js` |
+| Bahasa Indonesia | Simulasi ASAS Semester 1 & 2 (40 soal per paket) | `sim/data/bi-asas-1.js`, `bi-asas-2.js` |
 | Pengayaan | IPA (80 soal) & Matematika (80 soal) · level TKA / SMP Favorit / Olimpiade | `pengayaan/ipa/`, `pengayaan/matematika/` |
 
 ## Menambah paket simulasi
