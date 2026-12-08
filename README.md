@@ -11,7 +11,7 @@ Kumpulan aplikasi latihan Tes Kemampuan Akademik (TKA) Kelas 6 SD, lengkap denga
 | Matematika | Latihan Per Bagian (10 topik, 144 soal, 4 level) | `matematika/latihan-per-bagian/` |
 | Matematika | Simulasi Paket 2 (dari PDF prediksi) | `matematika/paket-2/` |
 | Matematika | Simulasi Paket 3 & 4 (soal orisinal) | `sim/data/mtk-3.js`, `mtk-4.js` |
-| Bahasa Indonesia | Latihan Per Bagian (7 topik, 119 soal, 4 level) | `bahasa-indonesia/latihan-per-bagian/` |
+| Bahasa Indonesia | Latihan Per Bagian (8 topik termasuk Peribahasa, 145 soal, 4 level) | `bahasa-indonesia/latihan-per-bagian/` |
 | Bahasa Indonesia | Simulasi Paket 1, 2 & 5 (teks & soal orisinal) | `sim/data/bi-1.js`, `bi-2.js`, `bi-5.js` |
 | Bahasa Indonesia | Simulasi Paket 3 & 4 (adaptasi pola soal PDF TO DKI & Prediksi; teks ditulis ulang) | `sim/data/bi-3.js`, `bi-4.js` |
 | Matematika | Simulasi Paket 5 & 6 (adaptasi Prediksi TKA Al Azhar 20 Cibubur) | `sim/data/mtk-5.js`, `mtk-6.js` |
