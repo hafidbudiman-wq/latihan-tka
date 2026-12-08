@@ -27,6 +27,7 @@ h2{font-size:17px;margin:22px 4px 10px;color:var(--c)}
 <div class="wrap">
   <div class="hero"><h1>Latihan TKA SD 📚</h1><p>Latihan Tes Kemampuan Akademik Kelas 6 SD. Pilih mata pelajaran dulu, yuk!</p></div>
 
+  <a class="item" href="sim/index.html?p=harian" style="--c:#e8590c;--cl:#fff4e6;margin-top:16px"><span class="ic">📅</span><span><b>Latihan Harian · 20 soal hari ini</b><small>8 Matematika · 6 B. Indonesia · 6 B. Inggris · soal berganti setiap hari</small></span><span class="tg" id="harianTg">Belum dikerjakan</span></a>
   <div class="mapel">
     <button class="mp" data-m="matematika" style="--c:#7b3fbf;--cl:#efe6fb"><span class="ic">🧮</span>Matematika</button>
     <button class="mp" data-m="bahasa-indonesia" style="--c:#d9480f;--cl:#fff0e6"><span class="ic">📖</span>Bahasa Indonesia</button>
@@ -83,6 +84,7 @@ h2{font-size:17px;margin:22px 4px 10px;color:var(--c)}
   </section>
 </div>
 <script>
+try{const h=JSON.parse(localStorage.getItem('tka-harian-hasil'))||{};const d=new Date(),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(h[k])document.getElementById('harianTg').textContent='✅ Nilai '+h[k].nilai}catch(e){}
 const MAP=['matematika','bahasa-indonesia','bahasa-inggris','pengayaan'];
 function pick(m){if(!MAP.includes(m))m='matematika';MAP.forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==m));document.querySelectorAll('.mp').forEach(b=>b.classList.toggle('on',b.dataset.m===m))}
 document.querySelectorAll('.mp').forEach(b=>b.onclick=()=>{location.hash=b.dataset.m});

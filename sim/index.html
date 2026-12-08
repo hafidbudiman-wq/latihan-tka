@@ -115,6 +115,9 @@ table.data td{padding:6px 12px;text-align:center;border-bottom:1px solid #eee}
 .hidden{display:none!important}
 .small{font-size:13px;color:var(--mut)}
 .err{padding:40px 20px;text-align:center}
+.teks{background:#fffdf5;border:2px solid #f0e2b8;border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:15px}
+.teks p{margin:0 0 6px}
+.teks .puisi{white-space:pre-line;font-style:italic;text-align:center}
 </style>
 </head>
 <body>
@@ -153,7 +156,7 @@ function CUBES(h,opt={}){/* h: {"col,row":tinggi}, row 0 = depan */const s=opt.s
 const pid=(new URLSearchParams(location.search).get('p')||'').toLowerCase();
 const $=id=>document.getElementById(id);
 if(!/^[a-z0-9-]+$/.test(pid)){$('home').innerHTML='<div class="err">Paket tidak ditemukan. <a href="../index.html">Kembali</a></div>'}
-else{const sc=document.createElement('script');sc.src='data/'+pid+'.js';sc.onload=init;sc.onerror=()=>{$('home').innerHTML='<div class="err">Paket tidak ditemukan. <a href="../index.html">Kembali</a></div>'};document.head.appendChild(sc)}
+else{const sc=document.createElement('script');sc.src='data/'+pid+'.js';sc.onload=()=>window.PAKET_PROMISE?PAKET_PROMISE.then(p=>{window.PAKET=p;init()}).catch(()=>{$('home').innerHTML='<div class="err">Soal gagal dimuat. Periksa internet lalu muat ulang halaman. <a href="../index.html">Kembali</a></div>'}):init();$('home').innerHTML='<div class="err">⏳ Menyiapkan soal…</div>';sc.onerror=()=>{$('home').innerHTML='<div class="err">Paket tidak ditemukan. <a href="../index.html">Kembali</a></div>'};document.head.appendChild(sc)}
 
 const TYPE={pg:'Pilihan Ganda',pgk:'Pilihan Ganda Kompleks',bs:'Benar / Salah'};
 let P,Q,mode='latihan',cur=0,ans,checked,done=false,tLeft,tInt=null,nama='';
@@ -163,7 +166,7 @@ function init(){
   ans=Q.map(blank);checked=Q.map(()=>false);tLeft=P.waktu*60;
   const bentuk=[...new Set(Q.map(q=>q.t))].map(t=>TYPE[t]);
   $('home').innerHTML=`<a class="back" href="../index.html#${({'Bahasa Indonesia':'bahasa-indonesia','Bahasa Inggris':'bahasa-inggris','IPA':'pengayaan','Matematika Pengayaan':'pengayaan'})[P.mapel]||'matematika'}">← Semua latihan</a>
-  <div class="hero"><span class="tag">Simulasi TKA · ${P.mapel} · Kelas 6 SD</span><h1>${P.judul}</h1><p>${P.ket||''}</p></div>
+  <div class="hero"><span class="tag">${P.tag||'Simulasi TKA · '+P.mapel+' · Kelas 6 SD'}</span><h1>${P.judul}</h1><p>${P.ket||''}</p></div>
   <div class="card"><div class="grid3"><div class="stat"><b>${Q.length}</b><span>Butir soal</span></div><div class="stat"><b>${P.waktu}'</b><span>Menit</span></div><div class="stat"><b>${bentuk.length}</b><span>Bentuk soal</span></div></div>
   <label class="inp" for="nama">Nama kamu</label><input id="nama" type="text" placeholder="Tulis namamu di sini">
   <label class="inp">Pilih mode</label><div class="modes">
@@ -171,7 +174,7 @@ function init(){
    <button class="mode" data-mode="ujian"><span class="ic">⏱️</span><span><b>Mode Simulasi Ujian</b><small>${P.waktu} menit seperti TKA asli. Nilai dan pembahasan muncul setelah selesai.</small></span></button></div>
   <button class="btn big" id="mulai">Mulai Mengerjakan →</button>
   <p class="small" style="margin-top:14px">Bentuk soal: ${bentuk.join(', ')}. Satu soal dihitung benar kalau semua bagiannya benar.</p></div>
-  <div class="card"><b>Materi</b><div class="small" style="margin-top:6px">${P.bagian.map((b,i)=>{const ix=Q.map((q,j)=>q.b===i?j+1:0).filter(Boolean);return `• Bagian ${i+1} · ${b} (soal ${ix[0]}–${ix[ix.length-1]})`}).join('<br>')}</div></div>`;
+  <div class="card"><b>Materi</b><div class="small" style="margin-top:6px">${P.bagian.map((b,i)=>{const ix=Q.map((q,j)=>q.b===i?j+1:0).filter(Boolean);return `• Bagian ${i+1} · ${b} (soal ${ix[0]}–${ix[ix.length-1]})`}).join('<br>')}</div></div>${P.homeExtra||''}`;
   document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mode').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');mode=b.dataset.mode});
   $('mulai').onclick=()=>{nama=$('nama').value.trim();$('home').classList.add('hidden');$('quiz').classList.remove('hidden');if(mode==='ujian'){$('timer').classList.remove('hidden');tick(1);tInt=setInterval(tick,1000)}render();scrollTo(0,0)};
 }
@@ -226,10 +229,11 @@ function showResult(){
   $('quiz').classList.add('hidden');$('result').classList.remove('hidden');scrollTo(0,0);
   const ok=Q.map((_,i)=>isCorrect(i)),b=ok.filter(Boolean).length,nilai=Math.round(b/Q.length*100);
   const per=P.bagian.map((nm,s)=>{const ix=Q.map((q,i)=>q.b===s?i:-1).filter(i=>i>=0);return {nm,tot:ix.length,ok:ix.filter(i=>ok[i]).length}});
+  if(P.onResult)P.onResult(nilai,b,Q.filter((_,i)=>answered(i)).length);
   const em=nilai>=85?'🏆':nilai>=70?'🌟':nilai>=50?'💪':'📚';
   const msg=nilai>=85?'Luar biasa! Kamu sudah sangat siap.':nilai>=70?'Bagus! Tinggal rapikan beberapa materi lagi.':nilai>=50?'Lumayan! Pelajari pembahasan soal yang salah ya.':'Tetap semangat! Ulangi pakai Mode Latihan dan baca pembahasannya.';
   const used=mode==='ujian'?`<div class="small" style="text-align:center">Waktu terpakai: ${Math.floor((P.waktu*60-tLeft)/60)} menit ${(P.waktu*60-tLeft)%60} detik</div>`:'';
-  $('result').innerHTML=`<div class="hero"><span class="tag">Hasil ${P.judul}</span><h1>${nama?nama+', ini':'Ini'} nilaimu!</h1><p>Simulasi TKA ${P.mapel} Kelas 6 SD</p></div>
+  $('result').innerHTML=`<div class="hero"><span class="tag">Hasil ${P.judul}</span><h1>${nama?nama+', ini':'Ini'} nilaimu!</h1><p>${P.tag||'Simulasi TKA '+P.mapel+' Kelas 6 SD'}</p></div>
   <div class="card"><div class="badge">${em}</div><div class="score">${nilai}</div><div style="text-align:center;font-weight:600">${b} dari ${Q.length} soal benar</div><p style="text-align:center;margin:6px 0">${msg}</p>${used}
   ${per.map(p=>`<div class="row"><span>${p.nm}</span><div class="bar"><i style="width:${p.ok/p.tot*100}%"></i></div><b>${p.ok}/${p.tot}</b></div>`).join('')}</div>
   <div class="card"><b>Tap nomor soal untuk lihat pembahasan</b><div class="small">Hijau = benar · Merah = salah/kosong</div><div class="navgrid">${Q.map((_,i)=>`<button class="nb ${ok[i]?'ok':'no'}" data-i="${i}">${i+1}</button>`).join('')}</div></div>
