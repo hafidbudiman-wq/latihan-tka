@@ -1,13 +1,13 @@
-/* Latihan Harian – 20 soal per hari (8 Matematika, 6 Bahasa Indonesia, 6 Bahasa Inggris).
+/* Latihan Harian – 30 soal per hari (10 Matematika, 10 Bahasa Indonesia, 10 Bahasa Inggris).
    Soal diambil dari semua paket simulasi (sim/data) dan bank Latihan Per Bagian.
    Susunan soal tiap tanggal selalu sama (tidak acak ulang saat dibuka lagi), dan soal tidak
    berulang sampai seluruh bank soal mata pelajaran itu terpakai.
    Menambah paket simulasi baru: cukup tambahkan id-nya di SUMBER.sim di bawah. */
 (function(){
 const SUMBER={
-  Matematika:{n:8,sim:['mtk-3','mtk-4','mtk-5','mtk-6','mtk-asas-1','mtk-asas-2'],bank:['../matematika/latihan-per-bagian/',['soal.js','tambah.js','hots.js']]},
-  'Bahasa Indonesia':{n:6,sim:['bi-1','bi-2','bi-3','bi-4','bi-5','bi-6','bi-7','bi-8','bi-asas-1','bi-asas-2'],bank:['../bahasa-indonesia/latihan-per-bagian/',['soal.js','sulit.js','tambah.js']]},
-  'Bahasa Inggris':{n:6,sim:['en-1','en-2'],bank:['../bahasa-inggris/latihan-per-bagian/',['soal.js','sulit.js','tambah.js']]}
+  Matematika:{n:10,sim:['mtk-3','mtk-4','mtk-5','mtk-6','mtk-asas-1','mtk-asas-2'],bank:['../matematika/latihan-per-bagian/',['soal.js','tambah.js','hots.js']]},
+  'Bahasa Indonesia':{n:10,sim:['bi-1','bi-2','bi-3','bi-4','bi-5','bi-6','bi-7','bi-8','bi-asas-1','bi-asas-2'],bank:['../bahasa-indonesia/latihan-per-bagian/',['soal.js','sulit.js','tambah.js']]},
+  'Bahasa Inggris':{n:10,sim:['en-1','en-2'],bank:['../bahasa-inggris/latihan-per-bagian/',['soal.js','sulit.js','tambah.js']]}
 };
 const MULAI=Date.UTC(2026,11,8); /* hari ke-0 = 8 Desember 2026 */
 const KEY='tka-harian-hasil';
@@ -67,9 +67,9 @@ window.PAKET_PROMISE=(async()=>{
   data.forEach((d,b)=>{Object.assign(teks,d.teks);pilih(d.units,SUMBER[nama[b]].n,hariKe).forEach(q=>soal.push(Object.assign({},q,{b})))});
   const lbl=`${HARI[tgl.getDay()]}, ${tgl.getDate()} ${BLN[tgl.getMonth()]} ${tgl.getFullYear()}`;
   return {id:'harian-'+tglIso,mapel:'Latihan Harian',tag:'Latihan Harian · Kelas 6 SD',judul:'Latihan Harian '+lbl,
-    ket:`20 soal campuran: ${nama.map(m=>SUMBER[m].n+' '+m).join(', ')}. Soal berganti setiap hari dan tidak berulang sampai semua soal terpakai (bank soal: ${nama.map((m,i)=>m+' '+data[i].units.reduce((a,u)=>a+u.length,0)).join(' · ')}).`,
-    waktu:40,warna:['#e8590c','#ff922b','#fff4e6'],bagian:nama,teks,soal,
+    ket:`30 soal campuran: ${nama.map(m=>SUMBER[m].n+' '+m).join(', ')}. Soal berganti setiap hari dan tidak berulang sampai semua soal terpakai (bank soal: ${nama.map((m,i)=>m+' '+data[i].units.reduce((a,u)=>a+u.length,0)).join(' · ')}).`,
+    waktu:60,warna:['#e8590c','#ff922b','#fff4e6'],bagian:nama,teks,soal,
     homeExtra:riwayatHTML(),
-    onResult:(nilai,benar,dijawab)=>{if(dijawab<10)return;const h=load();const lama=h[tglIso];if(!lama||nilai>lama.nilai)h[tglIso]={nilai,benar};store(h)}};
+    onResult:(nilai,benar,dijawab)=>{if(dijawab<15)return;const h=load();const lama=h[tglIso];if(!lama||nilai>lama.nilai)h[tglIso]={nilai,benar};store(h)}};
 })();
 })();

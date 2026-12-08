@@ -3,7 +3,7 @@
 Kumpulan aplikasi latihan Tes Kemampuan Akademik (TKA) Kelas 6 SD, lengkap dengan kunci jawaban dan pembahasan. Bisa dibuka di HP, laptop, atau tablet lewat GitHub Pages.
 
 ## Latihan Harian
-`sim/index.html?p=harian` · 20 soal per hari (8 MTK, 6 B. Indonesia, 6 B. Inggris), diambil dari semua paket `sim/data` dan bank Latihan Per Bagian. Soal tiap tanggal tetap dan tidak berulang sampai bank habis. Paket simulasi baru: tambahkan id-nya di `SUMBER` pada `sim/data/harian.js`.
+`sim/index.html?p=harian` · 30 soal per hari (10 MTK, 10 B. Indonesia, 10 B. Inggris), diambil dari semua paket `sim/data` dan bank Latihan Per Bagian. Soal tiap tanggal tetap dan tidak berulang sampai bank habis. Paket simulasi baru: tambahkan id-nya di `SUMBER` pada `sim/data/harian.js`.
 
 ## Daftar latihan
 | Mapel | Latihan | Lokasi |
