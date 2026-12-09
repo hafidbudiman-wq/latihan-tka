@@ -5,7 +5,7 @@
    Menambah paket simulasi baru: cukup tambahkan id-nya di SUMBER.sim di bawah. */
 (function(){
 const SUMBER={
-  Matematika:{n:10,sim:['mtk-3','mtk-4','mtk-5','mtk-6','mtk-asas-1','mtk-asas-2'],bank:['../matematika/latihan-per-bagian/',['soal.js','tambah.js','hots.js']]},
+  Matematika:{n:10,sim:['mtk-3','mtk-4','mtk-5','mtk-6','mtk-asas-1','mtk-asas-2'],bank:['../matematika/latihan-per-bagian/',['soal.js','tambah.js','hots.js','statistik.js']]},
   'Bahasa Indonesia':{n:10,sim:['bi-1','bi-2','bi-3','bi-4','bi-5','bi-6','bi-7','bi-8','bi-asas-1','bi-asas-2'],bank:['../bahasa-indonesia/latihan-per-bagian/',['soal.js','sulit.js','tambah.js']]},
   'Bahasa Inggris':{n:10,sim:['en-1','en-2'],bank:['../bahasa-inggris/latihan-per-bagian/',['soal.js','sulit.js','tambah.js']]}
 };
